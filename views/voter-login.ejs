@@ -6,16 +6,17 @@
     <body>
         <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
             style="min-height: 90vh;">
-            <div class="card p-5 shadow-lg w-100" style="max-width: 450px; text-align: center;">
-                <div class="mb-4">
-                    <span class="fs-1 text-primary shadow-sm rounded-circle p-3 d-inline-block bg-light">🔑</span>
+            <div class="glass-card p-5 fade-in-up w-100" style="max-width: 450px; text-align: center;">
+                <div class="mb-4 float-animation">
+                    <span class="fs-1 text-primary shadow-sm rounded-circle p-3 d-inline-block"
+                        style="background: rgba(99, 102, 241, 0.1);">🔑</span>
                 </div>
-                <h1 class="h3 fw-bold mb-3">Voter Login</h1>
-                <p class="text-secondary mb-4 small">Access your secure voter profile by entering your credentials
+                <h1 class="h3 fw-bold mb-3 text-gradient-indigo">Voter Login</h1>
+                <p class="text-muted mb-4 small">Access your secure voter profile by entering your credentials
                     below.</p>
 
                 <% if (locals.message) { %>
-                    <div class="alert alert-success alert-dismissible fade show mb-4 small" role="alert">
+                    <div class="alert alert-dismissible fade show mb-4 small" role="alert">
                         <%= message %>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
@@ -24,25 +25,26 @@
                         <form action="/login" method="POST">
                             <div class="mb-3 text-start">
                                 <label for="email" class="form-label small text-muted">Email Address</label>
-                                <input type="email" name="email" class="form-control py-2" id="email"
+                                <input type="email" name="email" class="form-control form-input-premium py-2" id="email"
                                     placeholder="voter@example.com" required>
                             </div>
                             <div class="mb-4 text-start">
                                 <label for="password" class="form-label small text-muted">Password</label>
-                                <input type="password" name="password" class="form-control py-2" id="password"
-                                    placeholder="••••••••" required>
+                                <input type="password" name="password" class="form-control form-input-premium py-2"
+                                    id="password" placeholder="••••••••" required>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100 mb-3 fs-5">Sign In</button>
+                            <button type="submit" class="btn-premium w-100 mb-3 fs-5">Sign In</button>
                         </form>
-                        <div class="mt-4 border-top pt-3">
-                            <a href="/register"
-                                class="link-primary text-decoration-none small fw-semibold mx-2 text-primary">New User?
+                        <div class="mt-4 border-top pt-3" style="border-color: rgba(255,255,255,0.1) !important;">
+                            <a href="/register" class="text-decoration-none small fw-semibold mx-2 text-primary">New
+                                User?
                                 Register</a>
-                            <a href="/" class="link-secondary text-decoration-none small mx-2 text-muted">Go Back
+                            <a href="/" class="text-decoration-none small mx-2 text-muted">Go Back
                                 Home</a>
                         </div>
             </div>
         </div>
+
         <%- include('partials/footer') %>
     </body>
 

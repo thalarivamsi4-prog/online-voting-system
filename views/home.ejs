@@ -5,24 +5,26 @@
 
     <body>
         <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
-            style="min-height: 80vh;">
-            <div class="card p-5 text-center shadow-lg w-100" style="max-width: 500px;">
-                <div class="mb-4">
-                    <span class="fs-1 fw-bold text-primary">🗳️ Election 2026</span>
+            style="min-height: 85vh;">
+            <div class="glass-card p-5 text-center fade-in-up w-100" style="max-width: 500px;">
+                <div class="mb-4 float-animation">
+                    <span class="fs-1 fw-bold text-gradient-indigo">🗳️ Election 2026</span>
                 </div>
                 <h1 class="h3 fw-bold mb-3">Secure Voting Hub</h1>
-                <p class="text-secondary mb-4 small">Participate in shaping the future by casting your official vote.
+                <p class="text-muted mb-4 small">Participate in shaping the future by casting your official vote.
                     Select an option below to proceed.</p>
 
-                <button onclick="window.location.href='/login'" class="btn btn-primary w-100 mb-3 fs-5">Voter
-                    Login</button>
+                <button onclick="window.location.href='/login'" class="btn-premium w-100 mb-3 fs-5">
+                    Voter Login
+                </button>
                 <button onclick="window.location.href='/register'"
-                    class="btn btn-outline-primary w-100 mb-4 fw-semibold">New Voter Registration</button>
-                <hr class="mb-4">
+                    class="btn-outline-premium w-100 mb-4 fw-semibold">New Voter Registration</button>
+                <hr class="mb-4" style="opacity: 0.1; background: #fff;">
                 <button onclick="window.location.href='/admin/login'"
                     class="btn btn-link text-decoration-none text-muted p-0 small">Admin Access & Results</button>
             </div>
         </div>
+
         <%- include('partials/footer') %>
     </body>
 
