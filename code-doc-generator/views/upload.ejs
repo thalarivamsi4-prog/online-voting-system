@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Code | CodeDocGen</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-brand"><i class="fa-solid fa-code"></i> CodeDocGen</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Stored Docs</a>
+            <a href="/upload">Upload</a>
+        </div>
+    </nav>
+
+    <div class="container glass-card">
+        <h1>Upload Your Code</h1>
+        <p class="subtitle">Upload your Python, JavaScript, or Java files and let our engine do the rest.</p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <input type="file" name="codefile" required>
+                <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    Supported: .js, .py, .java, .cpp, .html
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Documentation
+                </button>
+                <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

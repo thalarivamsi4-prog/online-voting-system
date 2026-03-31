@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CodeDocGen</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-brand"><i class="fa-solid fa-code"></i> CodeDocGen</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Stored Docs</a>
+            <a href="/upload">Upload</a>
+        </div>
+    </nav>
+
+    <div class="container glass-card">
+        <h1>Stored Documentation</h1>
+        <p class="subtitle">Quickly access all documentation you've generated in the past.</p>
+
+        <div class="doc-list">
+            <% if (docs && docs.length> 0) { %>
+                <% docs.forEach(doc=> { %>
+                    <div class="doc-item">
+                        <div style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 0.5rem;">
+                            <i class="fa-solid fa-file-code"></i>
+                            <%= doc.fileName %>
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">
+                            <i class="fa-solid fa-clock"></i> Generated: <%= doc.timestamp %>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="/view/<%= doc.id %>" class="btn btn-secondary"
+                                style="padding: 0.5rem 1rem; flex: 1;">
+                                <i class="fa-solid fa-eye"></i> View
+                            </a>
+                            <a href="/download/<%= doc.id %>" class="btn btn-primary"
+                                style="padding: 0.5rem 1rem; flex: 1;">
+                                <i class="fa-solid fa-download"></i> MD
+                            </a>
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <div
+                                style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 5rem;">
+                                <i class="fa-solid fa-folder-open" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <h3>No Storage Found</h3>
+                                <p>Start generating some docs and they'll appear here for your convenience.</p>
+                            </div>
+                            <% } %>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/upload" class="btn btn-primary">
+                <i class="fa-solid fa-upload"></i> Upload New Project
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
