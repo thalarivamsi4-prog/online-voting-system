@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Official Admin Portal</title>
+
+    <body>
+        <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
+            style="min-height: 90vh;">
+            <div class="card p-5 shadow-lg w-100 border-top border-danger border-4"
+                style="max-width: 450px; text-align: center;">
+                <div class="mb-4">
+                    <span class="fs-1 text-danger shadow-sm rounded-circle p-3 d-inline-block bg-light">🏛️</span>
+                </div>
+                <h1 class="h3 fw-bold mb-3 text-dark font-display">Admin Login Panel</h1>
+                <p class="text-secondary mb-4 small">Restricted area. Only authorized election officers should log in to
+                    this interface.</p>
+
+                <form action="/admin/login" method="POST">
+                    <div class="mb-3 text-start">
+                        <label for="username" class="form-label small text-muted">Admin User ID</label>
+                        <input type="text" name="username" class="form-control py-2 shadow-none" id="username"
+                            placeholder="admin" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label for="password" class="form-label small text-muted">Admin Password</label>
+                        <input type="password" name="password" class="form-control py-2 shadow-none" id="password"
+                            placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 mb-3 fs-5 py-3 shadow-lg">Login to Portal</button>
+                </form>
+                <div class="mt-4 border-top pt-3">
+                    <a href="/" class="link-secondary text-decoration-none small mx-2 text-muted fw-semibold">Back to
+                        Homepage</a>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Admin Election Controls & Results</title>
+    <style>
+        .result-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: white;
+            transition: transform 0.2s;
+        }
+
+        .result-item:hover {
+            transform: scale(1.02);
+        }
+
+        .vote-count {
+            background: #f1f5f9;
+            font-weight: 800;
+            color: #4f46e5;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+        }
+    </style>
+
+    <body>
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="d-flex justify-content-between align-items-center mb-5">
+                        <div>
+                            <h1 class="h3 fw-bold mb-0">Electoral Management Panel</h1>
+                            <p class="text-secondary small mb-0">Election Status and Voting Results Monitor</p>
+                        </div>
+                        <div>
+                            <a href="/admin/login" class="btn btn-sm btn-outline-danger px-3 py-2 fw-semibold">Sign Out
+                                Panel</a>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-5">
+                            <div class="card p-4 shadow-lg border-top border-primary border-4 rounded-4 bg-white">
+                                <h2 class="h5 fw-bold mb-4 d-flex align-items-center">
+                                    <span class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 me-2">⚙️</span>
+                                    Settings
+                                </h2>
+                                <form action="/admin/update-settings" method="POST">
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted fw-semibold">Start Time</label>
+                                        <input type="datetime-local" name="start_time" class="form-control"
+                                            value="<%= new Date(settings.start_time).toISOString().slice(0,16) %>"
+                                            required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted fw-semibold">End Time</label>
+                                        <input type="datetime-local" name="end_time" class="form-control"
+                                            value="<%= new Date(settings.end_time).toISOString().slice(0,16) %>"
+                                            required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label small text-muted fw-semibold">Status</label>
+                                        <select name="is_active" class="form-select">
+                                            <option value="1" <%=settings.is_active ? 'selected' : '' %>>🟢 Active
+                                            </option>
+                                            <option value="0" <%=!settings.is_active ? 'selected' : '' %>>🔴 Inactive
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Update
+                                        System</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card p-4 shadow-lg border-top border-success border-4 rounded-4 mb-4 bg-white">
+                                <h2 class="h5 fw-bold mb-4 d-flex align-items-center">
+                                    <span class="bg-success bg-opacity-10 text-success p-2 rounded-3 me-2">📊</span>
+                                    Election Stats
+                                </h2>
+                                <div class="results-list">
+                                    <% voteResults.forEach(row=> { %>
+                                        <div class="result-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <div class="fw-bold mb-0 text-dark">
+                                                    <%= row.name %>
+                                                </div>
+                                                <div class="text-secondary small fw-semibold">
+                                                    <%= row.party %>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="vote-count shadow-sm border border-primary border-opacity-10 px-3 py-1 bg-light rounded-pill shadow-sm border border-primary border-opacity-10 px-3 py-1 bg-light rounded-pill shadow-sm border border-primary border-opacity-10 px-3 py-1 bg-light rounded-pill shadow-sm border border-primary border-opacity-10 px-3 py-1 bg-light rounded-pill fs-6 fw-bold text-primary">
+                                                <%= row.total_votes %> Votes
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                </div>
+                            </div>
+
+                            <div class="card p-4 shadow-lg border-top border-warning border-4 rounded-4 bg-white">
+                                <h2 class="h5 fw-bold mb-4 d-flex align-items-center">
+                                    <span class="bg-warning bg-opacity-10 text-warning p-2 rounded-3 me-2">🔐</span>
+                                    Secure Ballots (SHA256)
+                                </h2>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-borderless align-middle mb-0">
+                                        <thead class="text-muted small">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Candidate</th>
+                                                <th>Hash Receipt</th>
+                                                <th class="text-end">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="small">
+                                            <% recentVotes.forEach(vote=> { %>
+                                                <tr>
+                                                    <td class="fw-bold">#<%= vote.id %>
+                                                    </td>
+                                                    <td><span class="badge bg-light text-dark">
+                                                            <%= vote.candidate %>
+                                                        </span></td>
+                                                    <td><code class="text-truncate d-block text-primary"
+                                                            style="max-width: 150px;"><%= vote.vote_hash %></code></td>
+                                                    <td class="text-end">
+                                                        <a href="/admin/remove-vote/<%= vote.id %>"
+                                                            onclick="return confirm('⚠️ Are you sure you want to remove this vote? This will reset the voter\'s status.')"
+                                                            class="btn btn-sm btn-outline-danger py-0 px-2 fw-bold"
+                                                            style="font-size: 0.75rem;">Remove</a>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="link-secondary text-decoration-none small mx-2 text-muted fw-semibold">&larr;
+                            Back to Public Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>

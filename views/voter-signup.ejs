@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Voter Registration Portal</title>
+
+    <body>
+        <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
+            style="min-height: 90vh;">
+            <div class="card p-5 shadow-lg w-100" style="max-width: 450px; text-align: center;">
+                <div class="mb-4">
+                    <span class="fs-1 text-primary shadow-sm rounded-circle p-3 d-inline-block bg-light">📝</span>
+                </div>
+                <h1 class="h3 fw-bold mb-3">Voter Sign Up</h1>
+                <p class="text-secondary mb-4 small">Create a new secure voter account to participate in the upcoming
+                    elections.</p>
+
+                <form action="/register" method="POST">
+                    <div class="mb-3 text-start">
+                        <label for="email" class="form-label small text-muted">Email Address</label>
+                        <input type="email" name="email" class="form-control py-2" id="email"
+                            placeholder="voter@example.com" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label for="password" class="form-label small text-muted">Password</label>
+                        <input type="password" name="password" class="form-control py-2" id="password"
+                            placeholder="••••••••" minlength="5" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3 fs-5">Complete Registration</button>
+                </form>
+                <div class="mt-4 border-top pt-3">
+                    <a href="/login"
+                        class="link-primary text-decoration-none small fw-semibold mx-2 text-primary">Already a Member?
+                        Login</a>
+                    <a href="/" class="link-secondary text-decoration-none small mx-2 text-muted">Go Back Home</a>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>

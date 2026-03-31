@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Vote cast Successfully</title>
+
+    <body>
+        <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
+            style="min-height: 90vh;">
+            <div class="card p-5 shadow-lg w-100" style="max-width: 450px; text-align: center;">
+                <div class="mb-4 d-inline-block p-4 rounded-circle bg-white shadow-sm border border-success">
+                    <span
+                        class="fs-1 text-success p-3 d-inline-block bg-white shadow-sm rounded-circle shadow-lg d-inline-block bg-light">✔️</span>
+                </div>
+                <h1 class="h3 fw-bold mb-3 text-success">Vote Successfully Cast!</h1>
+                <p class="text-secondary mb-4 small">Thank you for participating in the electoral process. Your voice
+                    has been officially recorded and accounted for.</p>
+
+                <button onclick="window.location.href='/'" class="btn btn-primary w-100 fs-5 mb-4">Go Back Home</button>
+
+                <div class="mt-2 p-3 bg-light rounded text-start" style="border: 1px dashed #ccc;">
+                    <p class="text-dark small fw-bold mb-1"><i class="bi bi-shield-check text-success"></i> Digital
+                        Receipt (SHA256 Hash):</p>
+                    <code class="text-truncate d-block small text-primary"
+                        style="font-size: 0.7rem; letter-spacing: 0.5px;"><%= voteHash %></code>
+                    <p class="text-secondary mt-2 mb-0" style="font-size: 0.6rem;">This unique hash proves your vote is
+                        registered and tamper-proof.</p>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>

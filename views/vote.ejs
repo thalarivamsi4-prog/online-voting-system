@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Cast Your Official Vote</title>
+
+    <body>
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10 text-center">
+                    <div class="mb-4 d-inline-block p-4 rounded-circle bg-white shadow-sm border border-primary">
+                        <span
+                            class="fs-1 text-primary p-3 d-inline-block bg-white shadow-sm rounded-circle shadow-lg d-inline-block bg-light">📢</span>
+                    </div>
+                    <h1 class="h3 fw-bold mb-3">Vote for Your Future</h1>
+                    <p class="text-secondary mb-5 small">Please carefully select your preferred candidate and party.
+                        Once submitted, your vote cannot be changed.</p>
+
+                    <form action="/vote" method="POST">
+                        <div class="row justify-content-center g-4 text-start">
+                            <% candidates.forEach(candidate=> { %>
+                                <div class="col-md-6 col-lg-5">
+                                    <label class="card h-100 p-0 shadow-sm border border-light-subtle rounded-4"
+                                        style="cursor: pointer; transition: transform 0.3s ease, border-color 0.3s ease;">
+                                        <div class="card-body p-4 d-flex align-items-center">
+                                            <div
+                                                class="p-3 bg-light rounded-circle border border-primary border-opacity-10 me-3">
+                                                <span
+                                                    class="fs-3 text-primary shadow-sm rounded-circle p-1 d-inline-block bg-light shadow-sm rounded-circle p-1 d-inline-block bg-light"><svg
+                                                        width="24" height="24" fill="currentColor"
+                                                        class="bi bi-person-badge-fill" viewBox="0 0 16 16">
+                                                        <path
+                                                            d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm4.5 0a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1h-3zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm5 2.755C12.146 12.825 10.623 12 8 12s-4.146.826-5 1.755V14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-.245z" />
+                                                    </svg></span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="h5 fw-bold mb-0 text-dark">
+                                                    <%= candidate.name %>
+                                                </div>
+                                                <span
+                                                    class="badge text-bg-indigo bg-opacity-10 text-primary fw-semibold px-2 py-1 mt-1 border border-primary border-opacity-25"
+                                                    style="font-size: 0.75rem;">
+                                                    <%= candidate.party %>
+                                                </span>
+                                            </div>
+                                            <div class="ms-auto">
+                                                <input type="radio" class="form-check-input" id="c-<%= candidate.id %>"
+                                                    name="candidate_id" value="<%= candidate.id %>" required
+                                                    style="width: 1.5rem; height: 1.5rem;">
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <% }) %>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary mt-5 px-5 py-3 fs-5 fw-bold rounded-pill shadow-lg">Cast My Official
+                            Vote</button>
+                        <div class="mt-4 text-center">
+                            <p class="text-danger small fs-tiny"><i class="bi bi-exclamation-triangle-fill"></i>
+                                Careful: You can only vote once per election!</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>

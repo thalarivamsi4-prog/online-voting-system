@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header') %>
+    <title>Confirm Your Identity</title>
+
+    <body>
+        <div class="container py-5 d-flex flex-column align-items-center justify-content-center"
+            style="min-height: 90vh;">
+            <div class="card p-5 shadow-lg w-100" style="max-width: 450px; text-align: center;">
+                <div class="mb-4">
+                    <span class="fs-1 text-primary shadow-sm rounded-circle p-3 d-inline-block bg-light">🛡️</span>
+                </div>
+                <h1 class="h3 fw-bold mb-3">OTP Verification</h1>
+                <p class="text-secondary mb-3 small">A verification code has been sent to your email. Check your
+                    terminal for the 6-digit code.</p>
+
+                <% if (locals.otp) { %>
+                    <div class="alert alert-warning py-2 mb-4">
+                        <small class="text-dark fw-bold d-block mb-1">Development Mode:</small>
+                        <span class="fs-4 fw-bold text-primary">
+                            <%= otp %>
+                        </span>
+                    </div>
+                    <% } %>
+
+                        <form action="/verify-otp" method="POST">
+                            <div class="mb-4 text-start">
+                                <label for="otp" class="form-label small text-muted">Enter 6-Digit Code</label>
+                                <input type="text" name="otp"
+                                    class="form-control py-3 text-center fs-4 fw-bold tracking-widest letter-spacing-5"
+                                    id="otp" placeholder="000000" maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3 fs-5">Verify & Continue</button>
+                        </form>
+                        <div class="mt-4 border-top pt-3 text-center">
+                            <p class="text-secondary small mb-0">Never share your code with anyone.</p>
+                            <a href="/login" class="link-secondary text-decoration-none small text-muted">Change
+                                Account</a>
+                        </div>
+            </div>
+        </div>
+        <%- include('partials/footer') %>
+    </body>
+
+</html>
